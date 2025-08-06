@@ -1,0 +1,14 @@
+TAG?=v1.18.3-philo2
+REGISTRY:=333164654266.dkr.ecr.us-east-2.amazonaws.com
+PLATFORM=linux/amd64
+GOOS=linux
+GOARCH=amd64
+
+include Makefile
+
+philo-docker: build-in-docker make-image
+
+philo-docker-push:
+	docker push ${REGISTRY}/cluster-autoscaler:${TAG}
+
+.PHONY: philo-docker philo-docker-push
