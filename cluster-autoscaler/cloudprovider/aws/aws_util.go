@@ -23,6 +23,7 @@ import (
 	"github.com/aws/aws-sdk-go/aws/endpoints"
 	"io/ioutil"
 	"k8s.io/klog"
+	"math"
 	"net/http"
 	"os"
 	"regexp"
@@ -100,7 +101,7 @@ func GenerateEC2InstanceTypes(region string) (map[string]*InstanceType, error) {
 						instanceTypes[attr.InstanceType].VCPU = parseCPU(attr.VCPU)
 					}
 					if attr.GPU != "" {
-						instanceTypes[attr.InstanceType].GPU = parseCPU(attr.GPU)
+						instanceTypes[attr.InstanceType].GPU = parseGPU(attr.GPU)
 					}
 				}
 			}
@@ -140,6 +141,17 @@ func parseCPU(cpu string) int64 {
 		klog.Fatal(err)
 	}
 	return i
+}
+
+// DT: Philo added to fix an issue where pricing API returns fractional
+//  for GPU instances which caused a fatal error in parseCPU.
+func parseGPU(gpu string) int64 {
+	gpuFloat, err := strconv.ParseFloat(gpu, 64)
+	if err != nil {
+		klog.Fatal(err)
+	}
+	// DT: Copying the round-up behavior of the AWS SDK
+	return int64(math.Ceil(gpuFloat))
 }
 
 // GetCurrentAwsRegion return region of current cluster without building awsManager

@@ -77,6 +77,27 @@ func TestParseCPU(t *testing.T) {
 	}
 }
 
+func TestParseGPU(t *testing.T) {
+	tests := []struct {
+		input  string
+		expect int64
+	}{
+		{
+			input:  "1",
+			expect: int64(1),
+		},
+		{
+			input:  "0.125",
+			expect: int64(1),
+		},
+	}
+
+	for _, test := range tests {
+		got := parseGPU(test.input)
+		assert.Equal(t, test.expect, got)
+	}
+}
+
 func TestGetCurrentAwsRegion(t *testing.T) {
 	region := "us-west-2"
 	if oldRegion, found := os.LookupEnv("AWS_REGION"); found {
