@@ -1,8 +1,9 @@
-TAG?=v1.18.3-philo2
+TAG?=v1.18.3-philo3
 REGISTRY:=333164654266.dkr.ecr.us-east-2.amazonaws.com
 PLATFORM=linux/amd64
 GOOS=linux
 GOARCH=amd64
+BASEIMAGE=registry.k8s.io/autoscaling/cluster-autoscaler:v1.18.3
 
 include Makefile
 
